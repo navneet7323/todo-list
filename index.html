@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glassmorphism Todo App</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 500px;
+      }
+
+      .todo-app {
+        width: 100%;
+        padding: 35px 30px;
+        border-radius: 25px;
+
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.2),
+          inset 0 0 10px rgba(255, 255, 255, 0.1);
+      }
+
+      .todo-app h1 {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 30px;
+        font-size: 2rem;
+      }
+
+      .input-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      .input-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 15px 20px;
+        border-radius: 15px;
+
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        font-size: 1rem;
+      }
+
+      .input-box input::placeholder {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .input-box button {
+        border: none;
+        outline: none;
+        padding: 15px 22px;
+        border-radius: 15px;
+        cursor: pointer;
+
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+
+        transition: 0.3s;
+      }
+
+      .input-box button:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: translateY(-2px);
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 15px;
+        padding: 15px 18px;
+
+        border-radius: 15px;
+
+        background: rgba(255, 255, 255, 0.12);
+        color: white;
+
+        animation: fadeIn 0.4s ease;
+      }
+
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        word-break: break-word;
+      }
+
+      .task span {
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .completed {
+        text-decoration: line-through;
+        opacity: 0.6;
+      }
+
+      .delete-btn {
+        border: none;
+        background: rgba(255, 0, 0, 0.2);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        transition: 0.3s;
+      }
+
+      .delete-btn:hover {
+        background: rgba(255, 0, 0, 0.4);
+        transform: scale(1.1);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+
+      @media (max-width: 600px) {
+        .todo-app {
+          padding: 25px 20px;
+        }
+
+        .todo-app h1 {
+          font-size: 1.7rem;
+        }
+
+        .input-box {
+          flex-direction: column;
+        }
+
+        .input-box button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="todo-app">
+        <h1>📝 My Todo List</h1>
+
+        <div class="input-box">
+          <input type="text" id="taskInput" placeholder="Add a new task..." />
+          <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+      </div>
+    </div>
+
+    <script>
+      const input = document.getElementById("taskInput");
+      const addBtn = document.getElementById("addBtn");
+      const taskList = document.getElementById("taskList");
+
+      function addTask() {
+        const taskText = input.value.trim();
+
+        if (taskText === "") {
+          alert("Please enter a task!");
+          return;
+        }
+
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+        <div class="task">
+          <input type="checkbox">
+          <span>${taskText}</span>
+        </div>
+        <button class="delete-btn">✕</button>
+      `;
+
+        const checkbox = li.querySelector("input");
+        const text = li.querySelector("span");
+        const deleteBtn = li.querySelector(".delete-btn");
+
+        checkbox.addEventListener("change", () => {
+          text.classList.toggle("completed");
+        });
+
+        deleteBtn.addEventListener("click", () => {
+          li.remove();
+        });
+
+        taskList.appendChild(li);
+
+        input.value = "";
+        input.focus();
+      }
+
+      addBtn.addEventListener("click", addTask);
+
+      input.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          addTask();
+        }
+      });
+    </script>
+  </body>
+</html>
